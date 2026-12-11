@@ -24,6 +24,30 @@
           "value": "为六带电导模型在临界势能处的所有非临界能带与费米能之间的统一隔离提供解析依据。"
         }
       },
+      "review": {
+        "boundary_cases": "The period shifts identify the omitted left endpoints with the included right endpoints. The reference momentum is interior. Zero mass and band degeneracies are allowed throughout, with multiplicity preserved in the eigenvalue order.",
+        "correspondence": {
+          "conclusion": "There exists one strictly positive real lower bound on the absolute distance to the fixed Fermi energy for the first, fourth, fifth and sixth bands, simultaneously at all momenta.",
+          "correspondence": "Reversing the finite eigenvalue index changes the library order to increasing order with multiplicity. The exclusions of zero-based indices one and two remove the paper’s second and third bands. Periodicity makes the unrestricted pairs equivalent to the paper’s zone.",
+          "definitions": "The model uses the six-site gauge and hopping of Equations Three dot Seven and Three dot Eight with the Fourier convention of Equation Two dot Six. Footnote Three fixes the critical potential, and page sixteen fixes the reference momentum and energy.",
+          "hypotheses": "Flux is pi over three, mass is zero, and the potential is fixed to the exact critical radical. Momentum covers the infinite-volume Brillouin zone equivalently through all real coordinate pairs, and the bands are ordered eigenvalues counted with multiplicity.",
+          "reviewer": "site-review-6oSLwlVtIcCYFF2sN0IscjHo9vfNEogJF9fk6O5OkHA",
+          "scope": "The proposition specializes the second item of Assumption Two to the example in Section Three, subsection Two. The touching-energy identification is given as background for fixing the reference level. Analytic validation of the first item is a separate question in the same source paragraph.",
+          "source_statement": "The paragraph before Equation Three dot Ten on page seventeen explicitly leaves analytic verification of the second item of Assumption Two for the six-band example. Equation Two dot Eight states the full requested inequality."
+        },
+        "dependencies": "The comparison uses the source Fourier convention, reciprocal-lattice periodicity and the library interface for ordered real eigenvalues of a Hermitian matrix. The target includes its matrix Hermiticity argument and defines the energy directly from that spectrum.",
+        "domains": "Two real momentum coordinates represent the rectangular reciprocal-lattice domain with opposite edges identified. The six finite indices are zero-based in Lean and one-based in the paper. The Fermi energy and the positive bound are real.",
+        "evidence": {
+          "audit_sha256": "806e329a5aaab108e53bb830efa751d71df2c3d8bf9a1e8d1eaa25ef4f57bf94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7d56e575ea15627edd09d66f83ad9030e7517664229b7d412a1618d630bf71b"
+        },
+        "nonvacuity": "The zone contains zero momentum as well as the reference momentum. The first, fourth, fifth and sixth bands all belong to the finite spectrum, so the universal clauses have instances and the common positive witness is a substantive requirement.",
+        "preparer": "site-publication-ac72e081cd6ce82568a170daa29745fb0d1f392e",
+        "reviewer": "site-review-6oSLwlVtIcCYFF2sN0IscjHo9vfNEogJF9fk6O5OkHA",
+        "source_sha256": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c",
+        "target_digest": "eb7029ec8ee879e5b79e69f9d0bdb43ea026d1b13e67cdf80a6221d95cfdc936"
+      },
       "source": {
         "authors": [
           "Simone Fabbri",
@@ -36,7 +60,7 @@
         "revision": "ac72e081cd6ce82568a170daa29745fb0d1f392e",
         "sha256": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb7029ec8ee879e5b79e69f9d0bdb43ea026d1b13e67cdf80a6221d95cfdc936"
     }
   }
