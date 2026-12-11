@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the Hofstadter model with magnetic flux $\\pi/3$. Write $m=d-d_{\\mathrm{cr}}$ for the mass parameter, with \n\n$$\nt=-13+3\\sqrt{33},\\qquad\nd_{\\mathrm{cr}}=\\frac{2}{3}\\left(4-\\frac{4\\cdot 2^{2/3}}{t^{1/3}}+(2t)^{1/3}\\right).\n$$",
+      "id": "critical-potential",
+      "lean_fragment": "  let t : ℝ := -13 + 3 * Real.sqrt 33\n  let d : ℝ := (2 / 3) *\n    (4 - 4 * Real.rpow 2 (2 / 3) / Real.rpow t (1 / 3) + Real.rpow (2 * t) (1 / 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At zero mass, put $k=(k_1,k_2)$ and set\n\n$$\na_j(k_1)=-2\\cos\\left(k_1-\\frac{(j-1)\\pi}{3}\\right)\n\\qquad (j=1,\\ldots,6).\n$$\n\nIn the lattice basis of the paper, the Bloch Hamiltonian at zero mass is\n\n$$\nH(k;0)=\n\\begin{pmatrix}\na_1+d_{\\mathrm{cr}}/2 & -1 & 0 & 0 & 0 & -e^{6ik_2}\\\\\n-1 & a_2 & -1 & 0 & 0 & 0\\\\\n0 & -1 & a_3-d_{\\mathrm{cr}} & -1 & 0 & 0\\\\\n0 & 0 & -1 & a_4 & -1 & 0\\\\\n0 & 0 & 0 & -1 & a_5+d_{\\mathrm{cr}}/2 & -1\\\\\n-e^{-6ik_2} & 0 & 0 & 0 & -1 & a_6\n\\end{pmatrix}.\n$$",
+      "id": "bloch-matrix",
+      "lean_fragment": "  let diagonal (k : ℝ) (r : ℕ) : ℝ :=\n    -2 * Real.cos (k - (r : ℝ) * Real.pi / 3)\n  let bloch (k₁ k₂ : ℝ) : Matrix (Fin 6) (Fin 6) ℂ :=\n    let phase : ℂ := -Complex.exp (((6 * k₂ : ℝ) : ℂ) * Complex.I)\n    !![((diagonal k₁ 0 + d / 2 : ℝ) : ℂ), -1, 0, 0, 0, phase;\n       -1, ((diagonal k₁ 1 : ℝ) : ℂ), -1, 0, 0, 0;\n       0, -1, ((diagonal k₁ 2 - d : ℝ) : ℂ), -1, 0, 0;\n       0, 0, -1, ((diagonal k₁ 3 : ℝ) : ℂ), -1, 0;\n       0, 0, 0, -1, ((diagonal k₁ 4 + d / 2 : ℝ) : ℂ), -1;\n       star phase, 0, 0, 0, -1, ((diagonal k₁ 5 : ℝ) : ℂ)]\n  let hermitian (k₁ k₂ : ℝ) : (bloch k₁ k₂).IsHermitian := by\n    have realEntry (x : ℝ) : star (x : ℂ) = (x : ℂ) := Complex.conj_ofReal x\n    change Matrix.conjTranspose (bloch k₁ k₂) = bloch k₁ k₂\n    ext i j\n    fin_cases i <;> fin_cases j <;>\n      simp [bloch, Matrix.conjTranspose_apply, realEntry, Complex.conj_ofReal]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $a_j=a_j(k_1)$. Let $\\lambda_1(k;0)\\le\\cdots\\le\\lambda_6(k;0)$ be its eigenvalues in increasing order, counted with multiplicity. The paper specifies the touching point and its common Fermi energy by",
+      "id": "ordered-spectrum",
+      "lean_fragment": "  let band (k₁ k₂ : ℝ) (j : Fin 6) : ℝ :=\n    (hermitian k₁ k₂).eigenvalues₀ j.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nk_F=(-\\pi/3,0),\\qquad\n\\mu=\\lambda_2(k_F;0)=\\lambda_3(k_F;0).\n$$",
+      "id": "fermi-reference",
+      "lean_fragment": "  let μ : ℝ := band (-Real.pi / 3) 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the infinite-volume Brillouin zone $\\mathbb B=(-\\pi,\\pi]\\times(-\\pi/6,\\pi/6]$. The Bloch matrix is periodic in $k_1$ and $k_2$ with respective periods $2\\pi$ and $\\pi/3$, so the displayed bound is equivalent to the same bound for every $k\\in\\mathbb R^2$. The mass is fixed at $m=0$ and the lower bound is independent of both momentum and band index.",
+      "id": "momentum-domain",
+      "lean_fragment": "  ∃ δ : ℝ, 0 < δ ∧ ∀ k₁ k₂ : ℝ, ∀ j : Fin 6,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove analytically that a single positive lower bound separates all four noncritical bands from the Fermi energy throughout the Brillouin zone $\\mathbb B$.\n\n$$\n\\exists\\,\\Delta'>0\\quad\n\\forall\\,k\\in\\mathbb B\\quad\n\\forall\\,j\\in\\{1,4,5,6\\},\\qquad\n\\lvert\\lambda_j(k;0)-\\mu\\rvert\\ge\\Delta'.\n$$",
+      "id": "uniform-separation",
+      "lean_fragment": "  ∃ δ : ℝ, 0 < δ ∧ ∀ k₁ k₂ : ℝ, ∀ j : Fin 6,\n    j ≠ 1 → j ≠ 2 → δ ≤ |band k₁ k₂ j - μ|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac72e081cd6ce82568a170daa29745fb0d1f392e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one positive bound valid for the first, fourth, fifth and sixth bands at every momentum when the mass is zero. The Fermi energy is fixed by the second band at the touching point specified in the paper.",
+      "credit": "Simone Fabbri, Giovanna Marcelli and Alessandro Giuliani specified the six-band problem and reported numerical evidence in the first version of their paper. They explicitly left analytic verification of the second item of Assumption Two to be done.",
+      "motivation": "Analytically separate all four noncritical bands from the Fermi energy of the six-band Hofstadter model at the critical potential. A common positive distance supplies the zero-mass spectral separation used in the conductivity analysis.",
+      "statement": "Consider the Hofstadter model with magnetic flux $\\pi/3$. Write $m=d-d_{\\mathrm{cr}}$ for the mass parameter, with \n\n$$\nt=-13+3\\sqrt{33},\\qquad\nd_{\\mathrm{cr}}=\\frac{2}{3}\\left(4-\\frac{4\\cdot 2^{2/3}}{t^{1/3}}+(2t)^{1/3}\\right).\n$$\n\nAt zero mass, put $k=(k_1,k_2)$ and set\n\n$$\na_j(k_1)=-2\\cos\\left(k_1-\\frac{(j-1)\\pi}{3}\\right)\n\\qquad (j=1,\\ldots,6).\n$$\n\nIn the lattice basis of the paper, the Bloch Hamiltonian at zero mass is\n\n$$\nH(k;0)=\n\\begin{pmatrix}\na_1+d_{\\mathrm{cr}}/2 & -1 & 0 & 0 & 0 & -e^{6ik_2}\\\\\n-1 & a_2 & -1 & 0 & 0 & 0\\\\\n0 & -1 & a_3-d_{\\mathrm{cr}} & -1 & 0 & 0\\\\\n0 & 0 & -1 & a_4 & -1 & 0\\\\\n0 & 0 & 0 & -1 & a_5+d_{\\mathrm{cr}}/2 & -1\\\\\n-e^{-6ik_2} & 0 & 0 & 0 & -1 & a_6\n\\end{pmatrix}.\n$$\n\nwhere $a_j=a_j(k_1)$. Let $\\lambda_1(k;0)\\le\\cdots\\le\\lambda_6(k;0)$ be its eigenvalues in increasing order, counted with multiplicity. The paper specifies the touching point and its common Fermi energy by\n\n$$\nk_F=(-\\pi/3,0),\\qquad\n\\mu=\\lambda_2(k_F;0)=\\lambda_3(k_F;0).\n$$\n\nProve analytically that a single positive lower bound separates all four noncritical bands from the Fermi energy throughout the Brillouin zone $\\mathbb B$.\n\n$$\n\\exists\\,\\Delta'>0\\quad\n\\forall\\,k\\in\\mathbb B\\quad\n\\forall\\,j\\in\\{1,4,5,6\\},\\qquad\n\\lvert\\lambda_j(k;0)-\\mu\\rvert\\ge\\Delta'.\n$$",
+      "title": "Uniform Fermi-level separation of the noncritical bands in the six-band Hofstadter model"
+    },
+    "zh": {
+      "contribution": "命题要求在质量为零时取一个正下界，同时控制每个动量处第一、第四、第五和第六带到费米能的距离。费米能取论文指定接触点处的第二带能量。",
+      "credit": "Simone Fabbri、Giovanna Marcelli 和 Alessandro Giuliani 在论文第一版给出六带模型及数值证据，并明确将假设二第二项的解析验证留待完成。",
+      "motivation": "解析论证六带 Hofstadter 模型在临界势能处的四条非临界能带与费米能统一隔离，为论文的电导分析提供零质量情形的谱隔离依据。",
+      "statement": "考虑磁通量为 $\\pi/3$ 的 Hofstadter 模型。质量参数为 $m=d-d_{\\mathrm{cr}}$，其中\n\n$$\nt=-13+3\\sqrt{33},\\qquad\nd_{\\mathrm{cr}}=\\frac{2}{3}\\left(4-\\frac{4\\cdot 2^{2/3}}{t^{1/3}}+(2t)^{1/3}\\right).\n$$\n\n在零质量处，记 $k=(k_1,k_2)$，并令\n\n$$\na_j(k_1)=-2\\cos\\left(k_1-\\frac{(j-1)\\pi}{3}\\right)\n\\qquad (j=1,\\ldots,6).\n$$\n\n在论文采用的晶格基下，零质量 Bloch 哈密顿量为\n\n$$\nH(k;0)=\n\\begin{pmatrix}\na_1+d_{\\mathrm{cr}}/2 & -1 & 0 & 0 & 0 & -e^{6ik_2}\\\\\n-1 & a_2 & -1 & 0 & 0 & 0\\\\\n0 & -1 & a_3-d_{\\mathrm{cr}} & -1 & 0 & 0\\\\\n0 & 0 & -1 & a_4 & -1 & 0\\\\\n0 & 0 & 0 & -1 & a_5+d_{\\mathrm{cr}}/2 & -1\\\\\n-e^{-6ik_2} & 0 & 0 & 0 & -1 & a_6\n\\end{pmatrix}.\n$$\n\n其中 $a_j=a_j(k_1)$。将它的本征值按非降顺序排列并计重数，记为 $\\lambda_1(k;0)\\le\\cdots\\le\\lambda_6(k;0)$。论文指定的接触点及公共费米能为\n\n$$\nk_F=(-\\pi/3,0),\\qquad\n\\mu=\\lambda_2(k_F;0)=\\lambda_3(k_F;0).\n$$\n\n请解析证明，在整个布里渊区 $\\mathbb B$ 内，四条非临界能带与费米能的距离有同一个正下界。\n\n$$\n\\exists\\,\\Delta'>0\\quad\n\\forall\\,k\\in\\mathbb B\\quad\n\\forall\\,j\\in\\{1,4,5,6\\},\\qquad\n\\lvert\\lambda_j(k;0)-\\mu\\rvert\\ge\\Delta'.\n$$",
+      "title": "六带 Hofstadter 模型非临界能带与费米能的统一隔离"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132341-F6C9-SixBandHofstadterNoncriticalBandFermiSeparation",
+  "review_scope": {
+    "boundary_cases": "The period shifts identify the omitted left endpoints with the included right endpoints. The reference momentum is interior. Zero mass and band degeneracies are allowed throughout, with multiplicity preserved in the eigenvalue order.",
+    "correspondence": {
+      "conclusion": "There exists one strictly positive real lower bound on the absolute distance to the fixed Fermi energy for the first, fourth, fifth and sixth bands, simultaneously at all momenta.",
+      "correspondence": "Reversing the finite eigenvalue index changes the library order to increasing order with multiplicity. The exclusions of zero-based indices one and two remove the paper’s second and third bands. Periodicity makes the unrestricted pairs equivalent to the paper’s zone.",
+      "definitions": "The model uses the six-site gauge and hopping of Equations Three dot Seven and Three dot Eight with the Fourier convention of Equation Two dot Six. Footnote Three fixes the critical potential, and page sixteen fixes the reference momentum and energy.",
+      "hypotheses": "Flux is pi over three, mass is zero, and the potential is fixed to the exact critical radical. Momentum covers the infinite-volume Brillouin zone equivalently through all real coordinate pairs, and the bands are ordered eigenvalues counted with multiplicity.",
+      "reviewer": "site-review-6oSLwlVtIcCYFF2sN0IscjHo9vfNEogJF9fk6O5OkHA",
+      "scope": "The proposition specializes the second item of Assumption Two to the example in Section Three, subsection Two. The touching-energy identification is given as background for fixing the reference level. Analytic validation of the first item is a separate question in the same source paragraph.",
+      "source_statement": "The paragraph before Equation Three dot Ten on page seventeen explicitly leaves analytic verification of the second item of Assumption Two for the six-band example. Equation Two dot Eight states the full requested inequality."
+    },
+    "dependencies": "The comparison uses the source Fourier convention, reciprocal-lattice periodicity and the library interface for ordered real eigenvalues of a Hermitian matrix. The target includes its matrix Hermiticity argument and defines the energy directly from that spectrum.",
+    "domains": "Two real momentum coordinates represent the rectangular reciprocal-lattice domain with opposite edges identified. The six finite indices are zero-based in Lean and one-based in the paper. The Fermi energy and the positive bound are real.",
+    "nonvacuity": "The zone contains zero momentum as well as the reference momentum. The first, fourth, fifth and sixth bands all belong to the finite spectrum, so the universal clauses have instances and the common positive witness is a substantive requirement.",
+    "preparer": "site-publication-ac72e081cd6ce82568a170daa29745fb0d1f392e",
+    "reviewer": "site-review-6oSLwlVtIcCYFF2sN0IscjHo9vfNEogJF9fk6O5OkHA",
+    "source_sha256": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c",
+    "target_digest": "eb7029ec8ee879e5b79e69f9d0bdb43ea026d1b13e67cdf80a6221d95cfdc936"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simone Fabbri",
+      "Giovanna Marcelli",
+      "Alessandro Giuliani"
+    ],
+    "locator": "Section Three, subsection Two, the paragraph immediately before Equation Three dot Ten on page seventeen. Section Two, Assumption Two, item Two, Equation Two dot Eight. The hopping and potential are given in Equations Three dot Seven and Three dot Eight on page fifteen, and the critical parameter and Fermi energy are specified on page sixteen, including footnote Three.",
+    "path": "README.md",
+    "prior_credit": "Fabbri, Marcelli and Giuliani gave numerical evidence for this condition in their six-band model and explicitly left its analytic verification open in the cited version.",
+    "revision": "ac72e081cd6ce82568a170daa29745fb0d1f392e",
+    "sha256": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c"
+  },
+  "source_digest": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c",
+  "sources": {
+    "README.md": {
+      "sha256": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\ndef wishpool_target_prop : Prop :=\n  let t : ℝ := -13 + 3 * Real.sqrt 33\n  let d : ℝ := (2 / 3) *\n    (4 - 4 * Real.rpow 2 (2 / 3) / Real.rpow t (1 / 3) + Real.rpow (2 * t) (1 / 3))\n  let diagonal (k : ℝ) (r : ℕ) : ℝ :=\n    -2 * Real.cos (k - (r : ℝ) * Real.pi / 3)\n  let bloch (k₁ k₂ : ℝ) : Matrix (Fin 6) (Fin 6) ℂ :=\n    let phase : ℂ := -Complex.exp (((6 * k₂ : ℝ) : ℂ) * Complex.I)\n    !![((diagonal k₁ 0 + d / 2 : ℝ) : ℂ), -1, 0, 0, 0, phase;\n       -1, ((diagonal k₁ 1 : ℝ) : ℂ), -1, 0, 0, 0;\n       0, -1, ((diagonal k₁ 2 - d : ℝ) : ℂ), -1, 0, 0;\n       0, 0, -1, ((diagonal k₁ 3 : ℝ) : ℂ), -1, 0;\n       0, 0, 0, -1, ((diagonal k₁ 4 + d / 2 : ℝ) : ℂ), -1;\n       star phase, 0, 0, 0, -1, ((diagonal k₁ 5 : ℝ) : ℂ)]\n  let hermitian (k₁ k₂ : ℝ) : (bloch k₁ k₂).IsHermitian := by\n    have realEntry (x : ℝ) : star (x : ℂ) = (x : ℂ) := Complex.conj_ofReal x\n    change Matrix.conjTranspose (bloch k₁ k₂) = bloch k₁ k₂\n    ext i j\n    fin_cases i <;> fin_cases j <;>\n      simp [bloch, Matrix.conjTranspose_apply, realEntry, Complex.conj_ofReal]\n  let band (k₁ k₂ : ℝ) (j : Fin 6) : ℝ :=\n    (hermitian k₁ k₂).eigenvalues₀ j.rev\n  let μ : ℝ := band (-Real.pi / 3) 0 1\n  ∃ δ : ℝ, 0 < δ ∧ ∀ k₁ k₂ : ℝ, ∀ j : Fin 6,\n    j ≠ 1 → j ≠ 2 → δ ≤ |band k₁ k₂ j - μ|\n",
+    "state": "preparing",
+    "target_digest": "eb7029ec8ee879e5b79e69f9d0bdb43ea026d1b13e67cdf80a6221d95cfdc936"
+  },
+  "target_id": "proposition"
+}

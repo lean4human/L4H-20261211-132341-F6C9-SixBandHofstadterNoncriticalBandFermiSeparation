@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The radicand is strictly positive because three times the square root of thirty-three exceeds thirteen. The cube root in the denominator is therefore defined and nonzero.",
+      "clause": "critical-potential",
+      "conclusion": "The critical radical is substituted into the matrix whose noncritical eigenvalues appear in the uniform inequality.",
+      "definitions": "The exact critical potential is the radical in footnote Three. The intermediate positive radicand admits the same real cube-root interpretation in the Lean real power terms.",
+      "dependencies": "The exact coefficients come from footnote Three on page sixteen. The target uses real square root and real powers for the radical.",
+      "hypotheses": "The source fixes flux to pi over three and uses mass equal to the deviation from the critical potential. Zero mass fixes the on-site parameter to that potential.",
+      "nonvacuity": "The expression gives a fixed finite real parameter, so the critical case defines a concrete Hamiltonian on every momentum pair.",
+      "quantifiers": "The mass and critical potential are fixed real values before the momentum and band quantifiers.",
+      "scope_and_credit": "The critical potential and the zero-mass convention come from the six-band example of Fabbri, Marcelli and Giuliani.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries away from the path edges and the two corners are preserved. The corner exponents are conjugate for every real second momentum, including zero and the reciprocal-zone endpoints.",
+      "clause": "bloch-matrix",
+      "conclusion": "The coefficients give the unshifted Hermitian Bloch Hamiltonian whose ordered spectrum is compared to the separate Fermi level.",
+      "definitions": "The one-based site cosine becomes a zero-based row offset in Lean. Path edges have minus one, the upper-right corner is minus the positive exponential and the lower-left corner is its conjugate.",
+      "dependencies": "Equation Two dot Six assigns the phase with positive exponent to a positive cell displacement. The row-one, column-six hopping in Equation Three dot Seven has displacement six units in the second direction.",
+      "hypotheses": "The mass is fixed at zero. The on-site corrections on the first, third and fifth rows are half the critical potential, minus the critical potential and half the critical potential respectively.",
+      "nonvacuity": "Real diagonal entries and conjugate pairs give a Hermitian matrix for each momentum, making its six real eigenvalues available.",
+      "quantifiers": "For every pair of real momenta the definitions produce one six-by-six complex matrix in the lattice basis.",
+      "scope_and_credit": "The matrix is the Fourier reconstruction of the hopping and potential of Fabbri, Marcelli and Giuliani in Section Three, subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a degeneracy repeated eigenvalues occupy consecutive band positions. The first and sixth positions are the lowest and highest in the full order.",
+      "clause": "ordered-spectrum",
+      "conclusion": "The bands in the manuscript correspond to the same ordered real values in the target, with index one less in Lean.",
+      "definitions": "The Hermitian eigenvalue accessor with the reversed finite index gives the nondecreasing spectrum. Finite index zero is the smallest eigenvalue.",
+      "dependencies": "This clause uses the finite Hermitian spectrum and its ordering. Reversal is applied to the index before reading the eigenvalue.",
+      "hypotheses": "The matrix is Hermitian for each momentum. Bands retain multiplicity as stipulated on page six.",
+      "nonvacuity": "A six-dimensional Hermitian matrix has six eigenvalues counted with multiplicity, and each of the indices used in the proposition is defined.",
+      "quantifiers": "The ordered list is defined for every real momentum pair and all six finite band indices.",
+      "scope_and_credit": "The ascending ordering convention and the use of multiplicity are specified by the paper immediately after its Fourier-transform definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reference is inside the specified zone and is included among tested momenta. The second and third bands are the two excluded indices.",
+      "clause": "fermi-reference",
+      "conclusion": "Every distance in the requested inequality is measured from this one energy. The formula identifying the reference is background to the separation assertion.",
+      "definitions": "The coordinates of the reference point are negative pi over three and zero. The target fixes its energy using finite index one, the second ascending band.",
+      "dependencies": "The choice of the second band implements the paper’s specification of the common energy. Analytic validation of the global first item of Assumption Two has its own scope.",
+      "hypotheses": "The source specifies the common touching value of the second and third bands at zero mass. The frozen statement cites that identification to describe the fixed energy.",
+      "nonvacuity": "The reference value exists as an eigenvalue of the concrete zero-mass matrix. The condition at the reference point still constrains the four included bands.",
+      "quantifiers": "The energy is fixed once, at the reference momentum stated on page sixteen, before the bound and momentum are quantified.",
+      "scope_and_credit": "The reference point and touching-energy description are due to Fabbri, Marcelli and Giuliani on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-open intervals include the right ends. A left endpoint is carried to the corresponding right endpoint by a period shift.",
+      "clause": "momentum-domain",
+      "conclusion": "The common bound on a fundamental domain is equivalent to the same bound on all real pairs because translating to a representative keeps every band value.",
+      "definitions": "The original lattice generators are the first basis vector and six times the second. Their reciprocal periods are two pi and pi over three.",
+      "dependencies": "The domain comparison depends on the source reciprocal-lattice convention and the explicit cosine and complex exponential entries.",
+      "hypotheses": "The cosine entries and corner exponentials have the respective reciprocal periods, so the matrix and its ordered eigenvalues are periodic.",
+      "nonvacuity": "There are representatives for all real pairs, including the zero and reference pairs, in the nonempty fundamental domain.",
+      "quantifiers": "The paper quantifies over the full reciprocal cell. Lean quantifies over every pair of real momentum coordinates with the same bound.",
+      "scope_and_credit": "The domain follows the paper’s infinite-volume zone and preserves its uniform statement for the six-band lattice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes the reference momentum and all zone boundaries modulo the periods. Equality with the bound is allowed, while a band equal to the Fermi energy would violate positivity.",
+      "clause": "uniform-separation",
+      "conclusion": "The distance from each included band to the reference energy is at least the positive bound. Writing the witness on the left of a less-than-or-equal sign retains the direction of the manuscript inequality.",
+      "definitions": "Excluding zero-based indices one and two leaves exactly the one-based first, fourth, fifth and sixth bands. The real absolute value measures distance to the fixed Fermi energy.",
+      "dependencies": "The target expresses the lower bound pointwise. Continuity and periodicity on the compact Brillouin torus justify reading the paper’s minimum notation as this uniform inequality.",
+      "hypotheses": "The band values use the six-band matrix at the specified critical potential. The mass is fixed to zero for the whole assertion.",
+      "nonvacuity": "There are four admissible indices, and each is quantified at every momentum, including zero momentum, so the assertion imposes an actual uniform constraint.",
+      "quantifiers": "There is one strictly positive real witness before both momentum quantifiers and the finite band quantifier. The same witness applies at every permitted pair and index.",
+      "scope_and_credit": "This is the analytic validation of the paper’s second item independently stated on page seven and left open for the six-band model on page seventeen. The main conductivity theorem uses the item as a hypothesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7d56e575ea15627edd09d66f83ad9030e7517664229b7d412a1618d630bf71b",
+  "repository": "lean4human/L4H-20261211-132341-F6C9-SixBandHofstadterNoncriticalBandFermiSeparation",
+  "reviewer_operation": "site-review-6oSLwlVtIcCYFF2sN0IscjHo9vfNEogJF9fk6O5OkHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first arXiv version gives the complete request in the second item of Assumption Two, with the six-band instance explicitly left for analytic verification in the paragraph before Equation Three dot Ten. The frozen source fixes the flux, critical potential, hopping phases, ordered spectrum and reference energy. The audited target preserves the full momentum domain, all four noncritical indices, the zero-mass evaluation, the absolute distance and the single strictly positive witness. The source’s other spectral conditions and its conductivity theorem have separate statements and proof obligations.",
+  "source_digest": "86bc8006ad621c9c888e59d3f7c1ee7f2eac65e9f5b5bfbe66cec586501c7d5c",
+  "target_id": "proposition"
+}
